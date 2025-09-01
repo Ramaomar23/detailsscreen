@@ -13,6 +13,8 @@ dependencies:
   flutter_svg: ^2.1.0
   cupertino_icons: ^1.0.8
   font_awesome_flutter: ^10.1.0
+  carousel_slider: ^5.0.0
+  smooth_page_indicator: ^1.1.0
 
 dev_dependencies:
   flutter_test:
@@ -23,22 +25,5 @@ flutter:
   uses-material-design: true
 
   assets:
-    - assets/images/Image Banner 2.png
-    - assets/images/Image Banner 3.png
-    - assets/images/product 1 image.png
-    - assets/images/Image Popular Product 1.png
-    - assets/images/Image Popular Product 2.png
-    - assets/images/Image Popular Product 3.png
-    - assets/icons/Gift Icon.svg
-    - assets/icons/Cart Icon.svg
-    - assets/icons/Flash Icon.svg
-    - assets/icons/Game Icon.svg
-    - assets/icons/Chat bubble Icon.svg
-    - assets/icons/Discover.svg
-    - assets/icons/Shop Icon.svg
-    - assets/icons/Bill Icon.svg
-    - assets/icons/Heart Icon.svg
-    - assets/icons/User.svg
-    - assets/images/splash_1.png
-    - assets/images/Image Banner 2.png
-    - assets/images/Image Banner 3.png
+    - assets/images/
+    - assets/icons/

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:project5/homepage.dart';
+import 'package:project5/profile_page.dart';
 import 'register_account..dart';
 import 'tokoto.dart';
 

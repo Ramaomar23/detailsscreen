@@ -1,9 +1,24 @@
 import 'package:flutter/material.dart';
-import 'register_account..dart';
+import 'package:project5/register_account..dart';
+import 'package:smooth_page_indicator/smooth_page_indicator.dart';
+import 'package:carousel_slider/carousel_slider.dart';
 
-class Tokoto extends StatelessWidget {
+class Tokoto extends StatefulWidget {
   const Tokoto({super.key});
 
+  @override
+  State<Tokoto> createState() => _Tokoto();
+}
+
+class _Tokoto extends State<Tokoto> {
+  final CarouselController _controller =
+  CarouselController();
+  int activeIndex = 0;
+final List<String> images =[
+  "assets/images/splash_1.png",
+  "assets/images/splash_2.png",
+  "assets/images/splash_3.png"
+];
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -11,37 +26,49 @@ class Tokoto extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const SizedBox(height: 40),
-
+            const SizedBox(height: 70),
             const Text(
               "TOKOTO",
               style: TextStyle(
-                fontSize: 28,
+                fontSize: 30,
                 fontWeight: FontWeight.bold,
                 color: Colors.deepOrange,
               ),
             ),
-
             const SizedBox(height: 10),
-
-
             const Text(
               "Welcome to Tokoto, Let's shop!",
-              style: TextStyle(
-                fontSize: 16,
-                color: Colors.black54,
-              ),
+              style: TextStyle(fontSize: 18, color: Colors.black54),
               textAlign: TextAlign.center,
             ),
 
             const SizedBox(height: 40),
-
-
-            Image.asset(
-              'assets/images/splash_1.png',
-              height: 250,
-              fit: BoxFit.contain,
-            ),
+             CarouselSlider.builder(
+                 itemCount: images.length, itemBuilder: (context, index ,realIndex)
+                 {
+                   return Image.asset(
+                     images[index],
+                     fit: BoxFit.contain,
+                   );
+                 },
+               options: CarouselOptions(
+                 height: 260,
+                 autoPlay: true,
+                 enlargeCenterPage: true ,
+                 onPageChanged: (index, reason){
+                   setState(()
+                     => activeIndex =index);
+                   },
+                   ),
+             ),
+             SizedBox(height: 17),
+            AnimatedSmoothIndicator(activeIndex: activeIndex,
+                count:images.length,
+            effect: ExpandingDotsEffect(
+                dotHeight: 10,
+                 dotWidth: 10, dotColor:
+                Colors.grey.shade300,
+            activeDotColor: Colors.deepOrange,),),
 
             const SizedBox(height: 40),
 
@@ -70,14 +97,11 @@ class Tokoto extends StatelessWidget {
                   },
                   child: const Text(
                     "Continue",
-                    style: TextStyle(
-                      fontSize: 18,
-                      color: Colors.white,
-                    ),
+                    style: TextStyle(fontSize: 18, color: Colors.white),
                   ),
                 ),
               ),
-            )
+            ),
           ],
         ),
       ),

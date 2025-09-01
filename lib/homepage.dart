@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'favorite_page.dart';
+import 'profile_page.dart';
+import 'favorite_manager.dart';
 
 class Homepage extends StatefulWidget {
-  final String? email; // email passed from previous screen
+  final String? email;
   const Homepage({super.key, this.email});
 
   @override
@@ -11,6 +14,53 @@ class Homepage extends StatefulWidget {
 
 class _HomepageState extends State<Homepage> {
   int _selectedIndex = 0;
+
+  final List<Widget> _pages = [
+    const HomeContent(),
+    const FavoritePage(),
+    const Placeholder(),
+    const Profilepage(),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: _pages[_selectedIndex],
+      bottomNavigationBar: BottomNavigationBar(
+        type: BottomNavigationBarType.fixed,
+        selectedItemColor: Colors.purple,
+        unselectedItemColor: Colors.grey,
+        currentIndex: _selectedIndex,
+        onTap: (index) {
+          setState(() {
+            _selectedIndex = index;
+          });
+        },
+        items: [
+          BottomNavigationBarItem(
+            icon: SvgPicture.asset("assets/icons/Shop Icon.svg"),
+            label: '',
+          ),
+           BottomNavigationBarItem(
+            icon: Icon(Icons.favorite_border),
+            label: '',
+          ),
+          BottomNavigationBarItem(
+            icon: SvgPicture.asset("assets/icons/Chat bubble Icon.svg"),
+            label: '',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person),
+            label: '',
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class HomeContent extends StatelessWidget {
+  const HomeContent({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -41,10 +91,7 @@ class _HomepageState extends State<Homepage> {
                 borderRadius: BorderRadius.circular(20),
               ),
               child: IconButton(
-                icon: const Icon(
-                  Icons.shopping_cart_outlined,
-                  color: Colors.black54,
-                ),
+                icon: const Icon(Icons.shopping_cart_outlined, color: Colors.black54),
                 onPressed: () {},
               ),
             ),
@@ -55,10 +102,7 @@ class _HomepageState extends State<Homepage> {
                 borderRadius: BorderRadius.circular(20),
               ),
               child: IconButton(
-                icon: const Icon(
-                  Icons.notifications_none_rounded,
-                  color: Colors.black54,
-                ),
+                icon: const Icon(Icons.notifications_none_rounded, color: Colors.black54),
                 onPressed: () {},
               ),
             ),
@@ -70,7 +114,6 @@ class _HomepageState extends State<Homepage> {
         child: SingleChildScrollView(
           child: Column(
             children: [
-              // Banner
               Container(
                 width: MediaQuery.of(context).size.width * 0.95,
                 height: 120,
@@ -82,33 +125,22 @@ class _HomepageState extends State<Homepage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Text(
+                  children: const [
+                    Text(
                       "A Summer Surprise",
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 18,
-                      ),
+                      style: TextStyle(color: Colors.white, fontSize: 18),
                     ),
-                    const SizedBox(height: 6),
-                    const Text(
+                    SizedBox(height: 6),
+                    Text(
                       "Cashback 20%",
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 26,
-                        fontWeight: FontWeight.bold,
-                      ),
+                      style: TextStyle(color: Colors.white, fontSize: 26, fontWeight: FontWeight.bold),
                     ),
                   ],
                 ),
               ),
-
               const SizedBox(height: 20),
-
-              // Icon Menu
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   buildIconMenu("assets/icons/Flash Icon.svg","Flash \nDeal"),
                   buildIconMenu("assets/icons/Bill Icon.svg","Bill"),
@@ -117,32 +149,16 @@ class _HomepageState extends State<Homepage> {
                   buildIconMenu("assets/icons/Discover.svg","More"),
                 ],
               ),
-
               const SizedBox(height: 30),
-
-              // Special for you
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text(
-                    "Special for you",
-                    style: TextStyle(
-                        color: Colors.black,
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold),
-                  ),
-                  Text(
-                    "See more",
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: Colors.grey[400],
-                    ),
-                  ),
+                  const Text("Special for you",
+                      style: TextStyle(color: Colors.black, fontSize: 16, fontWeight: FontWeight.bold)),
+                  Text("See more", style: TextStyle(fontSize: 14, color: Colors.grey[400])),
                 ],
               ),
-
               const SizedBox(height: 15),
-
               SizedBox(
                 height: 150,
                 child: PageView(
@@ -153,36 +169,16 @@ class _HomepageState extends State<Homepage> {
                   ],
                 ),
               ),
-
               const SizedBox(height: 20),
-
-              // Popular Products Title
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Text(
-                      "Popular Products",
-                      style: TextStyle(
-                        color: Colors.black,
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    Text(
-                      "See more",
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: Colors.grey[400],
-                      ),
-                    ),
-                  ],
-                ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const Text("Popular Products",
+                      style: TextStyle(color: Colors.black, fontSize: 20, fontWeight: FontWeight.bold)),
+                  Text("See more", style: TextStyle(fontSize: 14, color: Colors.grey[400])),
+                ],
               ),
-
               const SizedBox(height: 10),
-              // Popular Products Horizontal ListView
               SizedBox(
                 height: 250,
                 child: ListView(
@@ -191,17 +187,17 @@ class _HomepageState extends State<Homepage> {
                     Container(
                       width: 160,
                       margin: const EdgeInsets.only(right: 20),
-                      child: buildProductItem("assets/images/Image Popular Product 1.png", "Wireless Controller\nfor PS4", 80),
+                      child: buildProductItem(context, "assets/images/Image Popular Product 1.png", "Wireless Controller\nfor PS4", 80),
                     ),
                     Container(
                       width: 160,
                       margin: const EdgeInsets.only(right: 10),
-                      child: buildProductItem("assets/images/Image Popular Product 2.png", "Nike Sport White-\nMon Pant", 50.5),
+                      child: buildProductItem(context, "assets/images/Image Popular Product 2.png", "Nike Sport White-\nMon Pant", 50.5),
                     ),
                     Container(
                       width: 160,
                       margin: const EdgeInsets.only(right: 10),
-                      child: buildProductItem("assets/images/Image Popular Product 3.png", "Glove", 36.5),
+                      child: buildProductItem(context, "assets/images/shoes2.png", "Shoes", 36.5),
                     ),
                   ],
                 ),
@@ -210,36 +206,6 @@ class _HomepageState extends State<Homepage> {
           ),
         ),
       ),
-
-      bottomNavigationBar: BottomNavigationBar(
-        type: BottomNavigationBarType.fixed,
-        selectedItemColor: Colors.purple,
-        unselectedItemColor: Colors.grey,
-        currentIndex: _selectedIndex,
-        onTap: (index) {
-          setState(() {
-            _selectedIndex = index;
-          });
-        },
-        items: [
-          BottomNavigationBarItem(
-            icon: SvgPicture.asset("assets/icons/Shop Icon.svg"),
-            label: '',
-          ),
-          BottomNavigationBarItem(
-            icon: const Icon(Icons.favorite_border),
-            label: '',
-          ),
-          BottomNavigationBarItem(
-            icon: SvgPicture.asset("assets/icons/Chat bubble Icon.svg"),
-            label: '',
-          ),
-          BottomNavigationBarItem(
-            icon: const Icon(Icons.person),
-            label: '',
-          ),
-        ],
-      ),
     );
   }
 
@@ -247,7 +213,6 @@ class _HomepageState extends State<Homepage> {
     return SizedBox(
       width: 70,
       child: Column(
-        mainAxisSize: MainAxisSize.min,
         children: [
           Container(
             width: 60,
@@ -283,20 +248,14 @@ class _HomepageState extends State<Homepage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  title,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 25,
-                    fontWeight: FontWeight.bold,
-                    shadows: [Shadow(blurRadius: 4, color: Colors.black54, offset: Offset(1,1))],
-                  ),
-                ),
+                Text(title,
+                    style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 25,
+                        fontWeight: FontWeight.bold,
+                        shadows: [Shadow(blurRadius: 4, color: Colors.black54, offset: Offset(1, 1))])),
                 const SizedBox(height: 4),
-                Text(
-                  subtitle,
-                  style: const TextStyle(color: Colors.white, fontSize: 25),
-                )
+                Text(subtitle, style: const TextStyle(color: Colors.white, fontSize: 25)),
               ],
             ),
           ),
@@ -305,7 +264,7 @@ class _HomepageState extends State<Homepage> {
     );
   }
 
-  Widget buildProductItem(String imagePath, String title, double price) {
+  Widget buildProductItem(BuildContext context, String imagePath, String title, double price) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -313,7 +272,7 @@ class _HomepageState extends State<Homepage> {
           decoration: BoxDecoration(
             color: Colors.brown[50],
             borderRadius: BorderRadius.circular(20),
-            boxShadow: [BoxShadow(color: Colors.grey.withOpacity(0.2), blurRadius: 6, offset: const Offset(0,4))],
+            boxShadow: [BoxShadow(color: Colors.grey.withOpacity(0.2), blurRadius: 6, offset: const Offset(0, 4))],
           ),
           child: Center(
             child: Padding(
@@ -329,7 +288,37 @@ class _HomepageState extends State<Homepage> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text("\$$price", style: const TextStyle(fontSize: 14, color: Colors.orange, fontWeight: FontWeight.bold)),
-            const Icon(Icons.favorite_border, color: Colors.red),
+            IconButton(
+              onPressed: () {
+                final product = {"title": title, "image": imagePath, "price": price};
+
+                if (!FavoriteManager.favorites.any((item) => item["title"] == product["title"])) {
+                  FavoriteManager.favorites.add(product);
+                } else {
+                  FavoriteManager.favorites.removeWhere((item) => item["title"] == product["title"]);
+                }
+
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      FavoriteManager.favorites.any((item) => item["title"] == product["title"])
+                          ? "$title added to favorites"
+                          : "$title removed from favorites",
+                    ),
+                    duration: Duration(seconds: 1),
+                  ),
+                );
+
+                // Refresh UI
+                (context as Element).markNeedsBuild();
+              },
+              icon: Icon(
+                FavoriteManager.favorites.any((item) => item["title"] == title)
+                    ? Icons.favorite
+                    : Icons.favorite_border,
+                color: Colors.red,
+              ),
+            ),
           ],
         ),
       ],
